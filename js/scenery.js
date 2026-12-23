@@ -85,7 +85,7 @@ export function drawBucket(c, x, y, r, { fill = 1, tilt = 0, glow = 0, t = 0 } =
   c.save(); c.translate(x, y); c.rotate(tilt);
   if (glow) { c.strokeStyle = '#ffd65a'; c.lineWidth = 7 + Math.sin(t * 6) * 3; c.beginPath(); c.arc(0, 0, r * 1.38, 0, TAU); c.stroke(); }
   const img = art('bucket');
-  if (img) { c.drawImage(img, -r * 1.4, -r * 1.4, r * 2.8, r * 2.8); c.restore(); return; }
+  if (img) { const w = r * 3.12; c.drawImage(img, -r * 1.03, -r * 0.94, w, w * img.height / img.width); c.restore(); return; }   // 그릇 한가운데가 (0,0)
   c.lineJoin = 'round'; c.strokeStyle = '#b32c20'; c.lineWidth = r * 0.075;
   c.fillStyle = '#e8463a'; rr(c, r * 0.78, -r * 0.42, r * 0.72, r * 0.27, r * 0.13); c.fill(); c.stroke();   // 손잡이
   c.fillStyle = CORAL; c.beginPath(); c.moveTo(-r, -r * 0.42); c.quadraticCurveTo(-r * 0.92, r * 0.72, -r * 0.45, r * 0.74); c.lineTo(r * 0.45, r * 0.74); c.quadraticCurveTo(r * 0.92, r * 0.72, r, -r * 0.42); c.closePath(); c.fill(); c.stroke();
@@ -99,13 +99,11 @@ export function drawBucket(c, x, y, r, { fill = 1, tilt = 0, glow = 0, t = 0 } =
 export function drawTowelMitt(c, x, y, r, { rot = 0, foam = 1, dim = false } = {}) {
   c.save(); c.translate(x, y); c.rotate(rot); c.globalAlpha = dim ? 0.45 : 1;
   const img = art('mitt');
-  if (img) c.drawImage(img, -r * 1.5, -r * 1.5, r * 3, r * 3);
-  else {
-    c.fillStyle = '#ffffff'; rr(c, -r * 1.08, -r * 1.24, r * 2.16, r * 2.48, r * 0.42); c.fill();
-    c.fillStyle = '#2fa05a'; rr(c, -r * 0.94, -r * 1.1, r * 1.88, r * 2.2, r * 0.32); c.fill();
-    c.strokeStyle = '#1f7a41'; c.lineWidth = r * 0.09; for (let i = -3; i <= 3; i++) { c.beginPath(); c.moveTo(i * r * 0.26, -r * 0.86); c.lineTo(i * r * 0.26, r * 0.7); c.stroke(); }
-    c.fillStyle = '#ffd65a'; c.fillRect(-r * 0.94, r * 0.64, r * 1.88, r * 0.24);
-  }
+  if (img) { const h = r * 2.9, w = h * img.width / img.height; c.drawImage(img, -w / 2, -h / 2, w, h); c.restore(); return; }
+  c.fillStyle = '#ffffff'; rr(c, -r * 1.08, -r * 1.24, r * 2.16, r * 2.48, r * 0.42); c.fill();
+  c.fillStyle = '#2fa05a'; rr(c, -r * 0.94, -r * 1.1, r * 1.88, r * 2.2, r * 0.32); c.fill();
+  c.strokeStyle = '#1f7a41'; c.lineWidth = r * 0.09; for (let i = -3; i <= 3; i++) { c.beginPath(); c.moveTo(i * r * 0.26, -r * 0.86); c.lineTo(i * r * 0.26, r * 0.7); c.stroke(); }
+  c.fillStyle = '#ffd65a'; c.fillRect(-r * 0.94, r * 0.64, r * 1.88, r * 0.24);
   if (foam) for (const [a, d, q] of [[0.4, 0.9, 0.34], [1.5, 1.05, 0.26], [2.6, 0.95, 0.38], [3.9, 1.0, 0.28], [5.2, 1.0, 0.36]]) bubble(c, Math.cos(a) * r * d, Math.sin(a) * r * d * 1.1, r * q);
   c.restore();
 }

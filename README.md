@@ -29,6 +29,6 @@
 | `js/main.js` | 화면 흐름, 말하기, 손으로 버튼 누르기, 단골손님 수첩, 설정 |
 
 - 목소리: `assets/voice/` (MeloTTS로 만듦). 없는 문장은 기기 음성
-- 그림: 지금은 코드 그림. GPT 그림 지시서는 `docs/CODEX.md`, `docs/PROMPTS.md`
+- 그림: GPT가 그린 `assets/art/*.webp` (원본 png는 배포에서 뺌, 목록은 `assets/art/index.json`). 동물 위치 표는 `js/animal-art.js`. 그림이 없으면 코드 그림이 나옴
 - 저장: 단골손님 수첩과 설정만 이 기기에 (`localStorage`). 서버·랭킹 없음, 카메라 영상은 기기 안에서만 처리
 - 시험용 주소: `?fake=1`(가짜 사람 한 명) · `?fake=2`(두 명) · `?animal=cat`(첫 손님) · `?quiz=1`(계속 고르기) · `?test`

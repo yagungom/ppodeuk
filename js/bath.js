@@ -43,12 +43,12 @@ export class Bath {
     const { W, H } = this, land = this.land = W >= H * 1.05;
     if (land) {
       this.k = Math.min(H * 0.82 / 745, W * 0.5 / 700); this.feet = H * 0.965; this.floorY = H * 0.75; this.rim = H * 0.57; this.tubH = H * 0.18;
-      this.k2 = Math.min(H * 0.00058, W * 0.00034); this.rest = { x: W - Math.max(H * 0.17, 70), y: H * 0.85, r: H * 0.105 };
+      this.k2 = Math.min(H * 0.00058, W * 0.00034); this.rest = { x: W - H * 0.23, y: H * 0.85, r: H * 0.105 };
       const side = (W - 520 * this.k) / 2, xs = [0.72, 0.42, 0.13];
       this.slots = xs.flatMap((q) => [side * q, W - side * q]);
     } else {
       this.k = Math.min(W * 0.98 / 700, H * 0.5 / 745); this.feet = H * 0.83; this.floorY = H * 0.42; this.rim = H * 0.27; this.tubH = H * 0.15;
-      this.k2 = W / 6 / 380; this.rest = { x: W * 0.83, y: H * 0.915, r: Math.min(W * 0.125, H * 0.06) };
+      this.k2 = W / 6 / 380; this.rest = { x: W - Math.min(W * 0.125, H * 0.06) * 2.2, y: H * 0.915, r: Math.min(W * 0.125, H * 0.06) };
       this.slots = [2, 3, 1, 4, 0, 5].map((i) => W * (i + 0.5) / 6);
     }
     this.ax = W / 2;
@@ -366,7 +366,7 @@ export class Bath {
       const hop = win ? Math.abs(Math.sin(t * 8)) * 50 * q.k : hint ? Math.abs(Math.sin(t * 5)) * 30 * q.k : Math.sin(t * 2.4 + i) * 4 * q.k, inn = back(clamp((this.st - i * 0.12) / 0.5, 0, 1));
       c.fillStyle = 'rgba(90,50,10,.2)'; c.beginPath(); c.ellipse(q.x, q.y, 220 * q.k, 30 * q.k, 0, 0, TAU); c.fill();
       this._animal(c, q.a, q.x, q.y - hop + (1 - inn) * H * 0.5, q.k, { rot: no, dirt: q.dirt, face: { eyes: win ? 'happy' : 'open', mouth: win ? 'laugh' : sh < 1.2 ? 'o' : 'smile', look: { x: (1 - i) * 0.5, y: -0.7 } } });
-      if (q.named || win) S.drawPlate(c, q.x, q.y + (this.land ? -30 * q.k : H * 0.05), Math.min(H * 0.1, W * 0.09), q.a, { max: this.land ? W * 0.27 : W * 0.32, ko: this.land });
+      if (q.named || win) S.drawPlate(c, q.x, this.land ? Math.min(q.y - 30 * q.k, H * 0.83, H - 100) : q.y + H * 0.05, Math.min(H * 0.1, W * 0.09), q.a, { max: this.land ? W * 0.27 : W * 0.32, ko: this.land });
     });
     // 알파벳 간판
     const s = Math.min(H * (this.land ? 0.27 : 0.2), W * 0.42), y = this.land ? H * 0.185 : H * 0.23, sw = Math.sin(t * 1.8) * 0.05;

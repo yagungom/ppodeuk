@@ -1,6 +1,7 @@
 // 동물 손님 그림 (코드 그림). 앞을 보고 앉은 모습, 배는 비워 둠(알파벳 자리)
 //  좌표: 가로 0~600, 발바닥 y=645. 귀·갈기까지 하면 x -50~650, y -100~680
 //  drawBody = 움직이지 않는 몸(진흙이 묻는 모양과 똑같음), drawFace = 눈·입(표정이 바뀜)
+import { art } from './art.js';
 import { animalArt } from './animal-art.js';
 export const BOX = { x: -50, y: -110, w: 700, h: 790 };
 export const BELLY = { x: 300, y: 474, r: 112 };
@@ -217,6 +218,7 @@ export function drawFace(c, a, { eyes = 'open', look = null, mouth = 'smile' } =
 // 양머리 수건: 머리 위에 얹음 (탕에 들어갈 때)
 export function drawTowel(c, a) {
   const pic = animalArt(a), y = pic ? pic.eyes.y - 98 : { frog: 22, hippo: 92, sheep: 82, zebra: 88, rabbit: 104, duck: 92, owl: 96, goat: 96 }[a.id] ?? 102;
+  const img = art('towel'); if (img) { const w = 424; c.drawImage(img, 300 - w / 2, y - 92, w, w * img.height / img.width); return; }
   c.save(); c.lineJoin = 'round'; c.lineCap = 'round'; c.strokeStyle = '#c9a24a'; c.lineWidth = 8;
   c.fillStyle = '#fff3c4';
   c.beginPath(); c.moveTo(158, y + 34); c.quadraticCurveTo(180, y - 52, 300, y - 56); c.quadraticCurveTo(420, y - 52, 442, y + 34); c.quadraticCurveTo(300, y - 6, 158, y + 34); c.closePath(); c.fill(); c.stroke();
