@@ -1,0 +1,648 @@
+{
+ "repo": "ppodeuk",
+ "title": "뽀득뽀득! 동물 목욕탕",
+ "count": 80,
+ "chars": 652,
+ "lines": [
+  {
+   "id": "en-0b6785f3",
+   "file": "assets/voice/en-0b6785f3.mp3",
+   "lang": "en",
+   "text": "B!",
+   "group": "알파벳",
+   "style": "cheer"
+  },
+  {
+   "id": "en-97c8ddfb",
+   "file": "assets/voice/en-97c8ddfb.mp3",
+   "lang": "en",
+   "text": "Bear!",
+   "group": "영어 이름",
+   "style": "cheer"
+  },
+  {
+   "id": "ko-662a685e",
+   "file": "assets/voice/woman/ko-662a685e.mp3",
+   "lang": "ko",
+   "text": "곰!",
+   "group": "우리말 이름",
+   "style": "cheer"
+  },
+  {
+   "id": "ko-9fbd1627",
+   "file": "assets/voice/woman/ko-9fbd1627.mp3",
+   "lang": "ko",
+   "text": "비! 비로 시작하는 동물은 누구일까?",
+   "group": "고르기",
+   "style": "gentle"
+  },
+  {
+   "id": "en-2f69fd36",
+   "file": "assets/voice/en-2f69fd36.mp3",
+   "lang": "en",
+   "text": "C!",
+   "group": "알파벳",
+   "style": "cheer"
+  },
+  {
+   "id": "en-551dc185",
+   "file": "assets/voice/en-551dc185.mp3",
+   "lang": "en",
+   "text": "Cat!",
+   "group": "영어 이름",
+   "style": "cheer"
+  },
+  {
+   "id": "ko-157bbaad",
+   "file": "assets/voice/woman/ko-157bbaad.mp3",
+   "lang": "ko",
+   "text": "고양이!",
+   "group": "우리말 이름",
+   "style": "cheer"
+  },
+  {
+   "id": "ko-93ecaaef",
+   "file": "assets/voice/woman/ko-93ecaaef.mp3",
+   "lang": "ko",
+   "text": "씨! 씨로 시작하는 동물은 누구일까?",
+   "group": "고르기",
+   "style": "gentle"
+  },
+  {
+   "id": "en-af75ffa9",
+   "file": "assets/voice/en-af75ffa9.mp3",
+   "lang": "en",
+   "text": "D!",
+   "group": "알파벳",
+   "style": "cheer"
+  },
+  {
+   "id": "en-db22bcb3",
+   "file": "assets/voice/en-db22bcb3.mp3",
+   "lang": "en",
+   "text": "Dog!",
+   "group": "영어 이름",
+   "style": "cheer"
+  },
+  {
+   "id": "ko-ef222353",
+   "file": "assets/voice/woman/ko-ef222353.mp3",
+   "lang": "ko",
+   "text": "강아지!",
+   "group": "우리말 이름",
+   "style": "cheer"
+  },
+  {
+   "id": "ko-096e6c87",
+   "file": "assets/voice/woman/ko-096e6c87.mp3",
+   "lang": "ko",
+   "text": "디! 디로 시작하는 동물은 누구일까?",
+   "group": "고르기",
+   "style": "gentle"
+  },
+  {
+   "id": "en-bb71542e",
+   "file": "assets/voice/en-bb71542e.mp3",
+   "lang": "en",
+   "text": "Duck!",
+   "group": "영어 이름",
+   "style": "cheer"
+  },
+  {
+   "id": "ko-c32e5d30",
+   "file": "assets/voice/woman/ko-c32e5d30.mp3",
+   "lang": "ko",
+   "text": "오리!",
+   "group": "우리말 이름",
+   "style": "cheer"
+  },
+  {
+   "id": "en-1378dbac",
+   "file": "assets/voice/en-1378dbac.mp3",
+   "lang": "en",
+   "text": "E!",
+   "group": "알파벳",
+   "style": "cheer"
+  },
+  {
+   "id": "en-289d0e66",
+   "file": "assets/voice/en-289d0e66.mp3",
+   "lang": "en",
+   "text": "Elephant!",
+   "group": "영어 이름",
+   "style": "cheer"
+  },
+  {
+   "id": "ko-9f14a752",
+   "file": "assets/voice/woman/ko-9f14a752.mp3",
+   "lang": "ko",
+   "text": "코끼리!",
+   "group": "우리말 이름",
+   "style": "cheer"
+  },
+  {
+   "id": "ko-a1e88f07",
+   "file": "assets/voice/woman/ko-a1e88f07.mp3",
+   "lang": "ko",
+   "text": "이! 이로 시작하는 동물은 누구일까?",
+   "group": "고르기",
+   "style": "gentle"
+  },
+  {
+   "id": "en-a3716f97",
+   "file": "assets/voice/en-a3716f97.mp3",
+   "lang": "en",
+   "text": "F!",
+   "group": "알파벳",
+   "style": "cheer"
+  },
+  {
+   "id": "en-c2e520d6",
+   "file": "assets/voice/en-c2e520d6.mp3",
+   "lang": "en",
+   "text": "Fox!",
+   "group": "영어 이름",
+   "style": "cheer"
+  },
+  {
+   "id": "ko-0cf21384",
+   "file": "assets/voice/woman/ko-0cf21384.mp3",
+   "lang": "ko",
+   "text": "여우!",
+   "group": "우리말 이름",
+   "style": "cheer"
+  },
+  {
+   "id": "ko-a0d33b65",
+   "file": "assets/voice/woman/ko-a0d33b65.mp3",
+   "lang": "ko",
+   "text": "에프! 에프로 시작하는 동물은 누구일까?",
+   "group": "고르기",
+   "style": "gentle"
+  },
+  {
+   "id": "en-820c95fb",
+   "file": "assets/voice/en-820c95fb.mp3",
+   "lang": "en",
+   "text": "Frog!",
+   "group": "영어 이름",
+   "style": "cheer"
+  },
+  {
+   "id": "ko-c7ec5b7a",
+   "file": "assets/voice/woman/ko-c7ec5b7a.mp3",
+   "lang": "ko",
+   "text": "개구리!",
+   "group": "우리말 이름",
+   "style": "cheer"
+  },
+  {
+   "id": "en-c773e6da",
+   "file": "assets/voice/en-c773e6da.mp3",
+   "lang": "en",
+   "text": "G!",
+   "group": "알파벳",
+   "style": "cheer"
+  },
+  {
+   "id": "en-ab6d3cfc",
+   "file": "assets/voice/en-ab6d3cfc.mp3",
+   "lang": "en",
+   "text": "Goat!",
+   "group": "영어 이름",
+   "style": "cheer"
+  },
+  {
+   "id": "ko-02a3be78",
+   "file": "assets/voice/woman/ko-02a3be78.mp3",
+   "lang": "ko",
+   "text": "염소!",
+   "group": "우리말 이름",
+   "style": "cheer"
+  },
+  {
+   "id": "ko-86154e7f",
+   "file": "assets/voice/woman/ko-86154e7f.mp3",
+   "lang": "ko",
+   "text": "지! 지로 시작하는 동물은 누구일까?",
+   "group": "고르기",
+   "style": "gentle"
+  },
+  {
+   "id": "en-477fe94d",
+   "file": "assets/voice/en-477fe94d.mp3",
+   "lang": "en",
+   "text": "H!",
+   "group": "알파벳",
+   "style": "cheer"
+  },
+  {
+   "id": "en-3715f855",
+   "file": "assets/voice/en-3715f855.mp3",
+   "lang": "en",
+   "text": "Hippo!",
+   "group": "영어 이름",
+   "style": "cheer"
+  },
+  {
+   "id": "ko-87bd5060",
+   "file": "assets/voice/woman/ko-87bd5060.mp3",
+   "lang": "ko",
+   "text": "하마!",
+   "group": "우리말 이름",
+   "style": "cheer"
+  },
+  {
+   "id": "ko-b8f5e737",
+   "file": "assets/voice/woman/ko-b8f5e737.mp3",
+   "lang": "ko",
+   "text": "에이치! 에이치로 시작하는 동물은 누구일까?",
+   "group": "고르기",
+   "style": "gentle"
+  },
+  {
+   "id": "en-1f7d6bbe",
+   "file": "assets/voice/en-1f7d6bbe.mp3",
+   "lang": "en",
+   "text": "K!",
+   "group": "알파벳",
+   "style": "cheer"
+  },
+  {
+   "id": "en-89952133",
+   "file": "assets/voice/en-89952133.mp3",
+   "lang": "en",
+   "text": "Koala!",
+   "group": "영어 이름",
+   "style": "cheer"
+  },
+  {
+   "id": "ko-78c0e7b2",
+   "file": "assets/voice/woman/ko-78c0e7b2.mp3",
+   "lang": "ko",
+   "text": "코알라!",
+   "group": "우리말 이름",
+   "style": "cheer"
+  },
+  {
+   "id": "ko-a69cf3e5",
+   "file": "assets/voice/woman/ko-a69cf3e5.mp3",
+   "lang": "ko",
+   "text": "케이! 케이로 시작하는 동물은 누구일까?",
+   "group": "고르기",
+   "style": "gentle"
+  },
+  {
+   "id": "en-1f8a37b1",
+   "file": "assets/voice/en-1f8a37b1.mp3",
+   "lang": "en",
+   "text": "L!",
+   "group": "알파벳",
+   "style": "cheer"
+  },
+  {
+   "id": "en-979f3fbf",
+   "file": "assets/voice/en-979f3fbf.mp3",
+   "lang": "en",
+   "text": "Lion!",
+   "group": "영어 이름",
+   "style": "cheer"
+  },
+  {
+   "id": "ko-a595e324",
+   "file": "assets/voice/woman/ko-a595e324.mp3",
+   "lang": "ko",
+   "text": "사자!",
+   "group": "우리말 이름",
+   "style": "cheer"
+  },
+  {
+   "id": "ko-4500614f",
+   "file": "assets/voice/woman/ko-4500614f.mp3",
+   "lang": "ko",
+   "text": "엘! 엘로 시작하는 동물은 누구일까?",
+   "group": "고르기",
+   "style": "gentle"
+  },
+  {
+   "id": "en-438caef4",
+   "file": "assets/voice/en-438caef4.mp3",
+   "lang": "en",
+   "text": "M!",
+   "group": "알파벳",
+   "style": "cheer"
+  },
+  {
+   "id": "en-eca0dda2",
+   "file": "assets/voice/en-eca0dda2.mp3",
+   "lang": "en",
+   "text": "Monkey!",
+   "group": "영어 이름",
+   "style": "cheer"
+  },
+  {
+   "id": "ko-795f5ae9",
+   "file": "assets/voice/woman/ko-795f5ae9.mp3",
+   "lang": "ko",
+   "text": "원숭이!",
+   "group": "우리말 이름",
+   "style": "cheer"
+  },
+  {
+   "id": "ko-38bd2cff",
+   "file": "assets/voice/woman/ko-38bd2cff.mp3",
+   "lang": "ko",
+   "text": "엠! 엠로 시작하는 동물은 누구일까?",
+   "group": "고르기",
+   "style": "gentle"
+  },
+  {
+   "id": "en-b7875562",
+   "file": "assets/voice/en-b7875562.mp3",
+   "lang": "en",
+   "text": "O!",
+   "group": "알파벳",
+   "style": "cheer"
+  },
+  {
+   "id": "en-0482563f",
+   "file": "assets/voice/en-0482563f.mp3",
+   "lang": "en",
+   "text": "Owl!",
+   "group": "영어 이름",
+   "style": "cheer"
+  },
+  {
+   "id": "ko-4a7360e5",
+   "file": "assets/voice/woman/ko-4a7360e5.mp3",
+   "lang": "ko",
+   "text": "부엉이!",
+   "group": "우리말 이름",
+   "style": "cheer"
+  },
+  {
+   "id": "ko-56167567",
+   "file": "assets/voice/woman/ko-56167567.mp3",
+   "lang": "ko",
+   "text": "오! 오로 시작하는 동물은 누구일까?",
+   "group": "고르기",
+   "style": "gentle"
+  },
+  {
+   "id": "en-b7942155",
+   "file": "assets/voice/en-b7942155.mp3",
+   "lang": "en",
+   "text": "P!",
+   "group": "알파벳",
+   "style": "cheer"
+  },
+  {
+   "id": "en-311ea28d",
+   "file": "assets/voice/en-311ea28d.mp3",
+   "lang": "en",
+   "text": "Pig!",
+   "group": "영어 이름",
+   "style": "cheer"
+  },
+  {
+   "id": "ko-62762264",
+   "file": "assets/voice/woman/ko-62762264.mp3",
+   "lang": "ko",
+   "text": "돼지!",
+   "group": "우리말 이름",
+   "style": "cheer"
+  },
+  {
+   "id": "ko-2c70ff67",
+   "file": "assets/voice/woman/ko-2c70ff67.mp3",
+   "lang": "ko",
+   "text": "피! 피로 시작하는 동물은 누구일까?",
+   "group": "고르기",
+   "style": "gentle"
+  },
+  {
+   "id": "en-2b8ec7c3",
+   "file": "assets/voice/en-2b8ec7c3.mp3",
+   "lang": "en",
+   "text": "R!",
+   "group": "알파벳",
+   "style": "cheer"
+  },
+  {
+   "id": "en-8cc9742d",
+   "file": "assets/voice/en-8cc9742d.mp3",
+   "lang": "en",
+   "text": "Rabbit!",
+   "group": "영어 이름",
+   "style": "cheer"
+  },
+  {
+   "id": "ko-a8e5cfec",
+   "file": "assets/voice/woman/ko-a8e5cfec.mp3",
+   "lang": "ko",
+   "text": "토끼!",
+   "group": "우리말 이름",
+   "style": "cheer"
+  },
+  {
+   "id": "ko-e3fe3307",
+   "file": "assets/voice/woman/ko-e3fe3307.mp3",
+   "lang": "ko",
+   "text": "알! 알로 시작하는 동물은 누구일까?",
+   "group": "고르기",
+   "style": "gentle"
+  },
+  {
+   "id": "en-8f91a3c6",
+   "file": "assets/voice/en-8f91a3c6.mp3",
+   "lang": "en",
+   "text": "S!",
+   "group": "알파벳",
+   "style": "cheer"
+  },
+  {
+   "id": "en-0e062af0",
+   "file": "assets/voice/en-0e062af0.mp3",
+   "lang": "en",
+   "text": "Sheep!",
+   "group": "영어 이름",
+   "style": "cheer"
+  },
+  {
+   "id": "ko-ddc88abb",
+   "file": "assets/voice/woman/ko-ddc88abb.mp3",
+   "lang": "ko",
+   "text": "양!",
+   "group": "우리말 이름",
+   "style": "cheer"
+  },
+  {
+   "id": "ko-1db0a6e5",
+   "file": "assets/voice/woman/ko-1db0a6e5.mp3",
+   "lang": "ko",
+   "text": "에스! 에스로 시작하는 동물은 누구일까?",
+   "group": "고르기",
+   "style": "gentle"
+  },
+  {
+   "id": "en-0f9da639",
+   "file": "assets/voice/en-0f9da639.mp3",
+   "lang": "en",
+   "text": "T!",
+   "group": "알파벳",
+   "style": "cheer"
+  },
+  {
+   "id": "en-5f96b87c",
+   "file": "assets/voice/en-5f96b87c.mp3",
+   "lang": "en",
+   "text": "Tiger!",
+   "group": "영어 이름",
+   "style": "cheer"
+  },
+  {
+   "id": "ko-5bef14b5",
+   "file": "assets/voice/woman/ko-5bef14b5.mp3",
+   "lang": "ko",
+   "text": "호랑이!",
+   "group": "우리말 이름",
+   "style": "cheer"
+  },
+  {
+   "id": "ko-9a30433f",
+   "file": "assets/voice/woman/ko-9a30433f.mp3",
+   "lang": "ko",
+   "text": "티! 티로 시작하는 동물은 누구일까?",
+   "group": "고르기",
+   "style": "gentle"
+  },
+  {
+   "id": "en-9ba2ffcb",
+   "file": "assets/voice/en-9ba2ffcb.mp3",
+   "lang": "en",
+   "text": "Z!",
+   "group": "알파벳",
+   "style": "cheer"
+  },
+  {
+   "id": "en-f9fbf369",
+   "file": "assets/voice/en-f9fbf369.mp3",
+   "lang": "en",
+   "text": "Zebra!",
+   "group": "영어 이름",
+   "style": "cheer"
+  },
+  {
+   "id": "ko-d7b33a35",
+   "file": "assets/voice/woman/ko-d7b33a35.mp3",
+   "lang": "ko",
+   "text": "얼룩말!",
+   "group": "우리말 이름",
+   "style": "cheer"
+  },
+  {
+   "id": "ko-e40b5a5b",
+   "file": "assets/voice/woman/ko-e40b5a5b.mp3",
+   "lang": "ko",
+   "text": "어서 오세요! 동물 목욕탕이에요!",
+   "group": "안내",
+   "style": "cheer"
+  },
+  {
+   "id": "ko-b1f3de3a",
+   "file": "assets/voice/woman/ko-b1f3de3a.mp3",
+   "lang": "ko",
+   "text": "쓱쓱 문질러 주세요!",
+   "group": "안내",
+   "style": "cheer"
+  },
+  {
+   "id": "ko-63c4ae50",
+   "file": "assets/voice/woman/ko-63c4ae50.mp3",
+   "lang": "ko",
+   "text": "진흙투성이예요! 씻겨 주세요!",
+   "group": "안내",
+   "style": "cheer"
+  },
+  {
+   "id": "ko-427d1166",
+   "file": "assets/voice/woman/ko-427d1166.mp3",
+   "lang": "ko",
+   "text": "뽀득뽀득 문질러요!",
+   "group": "안내",
+   "style": "cheer"
+  },
+  {
+   "id": "ko-32a24ee3",
+   "file": "assets/voice/woman/ko-32a24ee3.mp3",
+   "lang": "ko",
+   "text": "두 팔을 번쩍 들었다가, 물을 부어요!",
+   "group": "안내",
+   "style": "cheer"
+  },
+  {
+   "id": "ko-8e5f8dfe",
+   "file": "assets/voice/woman/ko-8e5f8dfe.mp3",
+   "lang": "ko",
+   "text": "바가지로 물을 부어요!",
+   "group": "안내",
+   "style": "cheer"
+  },
+  {
+   "id": "ko-7119b4bc",
+   "file": "assets/voice/woman/ko-7119b4bc.mp3",
+   "lang": "ko",
+   "text": "푸르르르!",
+   "group": "안내",
+   "style": "cheer"
+  },
+  {
+   "id": "ko-3c1be39d",
+   "file": "assets/voice/woman/ko-3c1be39d.mp3",
+   "lang": "ko",
+   "text": "와, 깨끗해졌다!",
+   "group": "안내",
+   "style": "cheer"
+  },
+  {
+   "id": "ko-c54ca3f0",
+   "file": "assets/voice/woman/ko-c54ca3f0.mp3",
+   "lang": "ko",
+   "text": "반짝반짝해요!",
+   "group": "안내",
+   "style": "cheer"
+  },
+  {
+   "id": "ko-4509f552",
+   "file": "assets/voice/woman/ko-4509f552.mp3",
+   "lang": "ko",
+   "text": "아이, 시원해!",
+   "group": "안내",
+   "style": "cheer"
+  },
+  {
+   "id": "ko-8b459212",
+   "file": "assets/voice/woman/ko-8b459212.mp3",
+   "lang": "ko",
+   "text": "맞았어요!",
+   "group": "안내",
+   "style": "cheer"
+  },
+  {
+   "id": "ko-55626b56",
+   "file": "assets/voice/woman/ko-55626b56.mp3",
+   "lang": "ko",
+   "text": "모두 깨끗해졌어요! 참 잘했어요!",
+   "group": "안내",
+   "style": "cheer"
+  },
+  {
+   "id": "ko-203f6d1b",
+   "file": "assets/voice/woman/ko-203f6d1b.mp3",
+   "lang": "ko",
+   "text": "단골손님 수첩이에요!",
+   "group": "안내",
+   "style": "cheer"
+  }
+ ]
+}
