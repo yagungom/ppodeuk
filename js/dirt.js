@@ -1,5 +1,6 @@
 // 진흙과 거품 — 동물 몸 모양 그대로 진흙을 씌우고, 문지른 자리만 지움
 import { BOX, BELLY, drawBody, eyesOf } from './draw-animal.js';
+import { animalArt } from './animal-art.js';
 import { bubble } from './scenery.js';
 const TAU = Math.PI * 2;
 const mk = (w, h) => { const c = document.createElement('canvas'); c.width = w; c.height = h; return c; };
@@ -8,8 +9,9 @@ const STEP = 24;
 // 몸 그림을 한 번만 그려 둠 (매 프레임 다시 안 그리게)
 const bodies = new Map();
 export function bodyCanvas(a) {
-  let cv = bodies.get(a.id);
-  if (!cv) { cv = mk(BOX.w, BOX.h); const c = cv.getContext('2d'); c.translate(-BOX.x, -BOX.y); drawBody(c, a); bodies.set(a.id, cv); }
+  const key = animalArt(a) ? `${a.id}*` : a.id;   // 그림이 늦게 오면 다시 그림
+  let cv = bodies.get(key);
+  if (!cv) { cv = mk(BOX.w, BOX.h); const c = cv.getContext('2d'); c.translate(-BOX.x, -BOX.y); drawBody(c, a); bodies.set(key, cv); }
   return cv;
 }
 

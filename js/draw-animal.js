@@ -1,6 +1,7 @@
 // 동물 손님 그림 (코드 그림). 앞을 보고 앉은 모습, 배는 비워 둠(알파벳 자리)
 //  좌표: 가로 0~600, 발바닥 y=645. 귀·갈기까지 하면 x -50~650, y -100~680
 //  drawBody = 움직이지 않는 몸(진흙이 묻는 모양과 똑같음), drawFace = 눈·입(표정이 바뀜)
+import { animalArt } from './animal-art.js';
 export const BOX = { x: -50, y: -110, w: 700, h: 790 };
 export const BELLY = { x: 300, y: 474, r: 112 };
 const TAU = Math.PI * 2;
@@ -18,9 +19,10 @@ const EYES = {
   elephant: { y: 186, dx: 74, r: 17 },
   duck: { y: 178, dx: 76, r: 19 },
 };
-export const eyesOf = (a) => EYES[a.id] || EYES.default;
+export const eyesOf = (a) => animalArt(a)?.eyes || EYES[a.id] || EYES.default;
 
 export function drawBody(c, a) {
+  const pic = animalArt(a); if (pic) { pic.draw(c, false); return; }
   const [body, line, belly, pt] = a.c, id = a.id;
   c.save();
   c.lineJoin = 'round'; c.lineCap = 'round';
@@ -157,8 +159,19 @@ export function drawBody(c, a) {
   c.restore();
 }
 
+// GPT 그림의 표정: 웃는 그림에서 머리(배 위쪽)만, 깜빡임은 눈 자리만 덮음. 눈동자는 움직이지 않음
+function artFace(c, pic, eyes, mouth) {
+  const happy = eyes === 'happy' || eyes === 'squint' || mouth === 'laugh', { y, dx, r } = pic.eyes;
+  if (!happy && eyes !== 'blink') return;
+  c.save(); c.beginPath();
+  if (happy) c.rect(BOX.x, BOX.y, BOX.w, 362 - BOX.y);
+  else for (const s of [-1, 1]) c.rect(300 + s * dx - r * 1.9, y - r * 1.7, r * 3.8, r * 3.2);
+  c.clip(); pic.draw(c, true); c.restore();
+}
+
 // 표정. eyes: open·happy(^^)·squint(><)·blink, look: {x,y} -1~1, mouth: smile·laugh·sad·o
 export function drawFace(c, a, { eyes = 'open', look = null, mouth = 'smile' } = {}) {
+  const pic = animalArt(a); if (pic) { artFace(c, pic, eyes, mouth); return; }
   const id = a.id, e = eyesOf(a), dark = '#2b2320', line = a.c[1];
   c.save(); c.lineCap = 'round'; c.lineJoin = 'round';
   const lx = (look?.x || 0) * (e.white ? 12 : 8), ly = (look?.y || 0) * (e.white ? 12 : 7);
@@ -203,7 +216,7 @@ export function drawFace(c, a, { eyes = 'open', look = null, mouth = 'smile' } =
 
 // 양머리 수건: 머리 위에 얹음 (탕에 들어갈 때)
 export function drawTowel(c, a) {
-  const y = { frog: 22, hippo: 92, sheep: 82, zebra: 88, rabbit: 104, duck: 92, owl: 96, goat: 96 }[a.id] ?? 102;
+  const pic = animalArt(a), y = pic ? pic.eyes.y - 98 : { frog: 22, hippo: 92, sheep: 82, zebra: 88, rabbit: 104, duck: 92, owl: 96, goat: 96 }[a.id] ?? 102;
   c.save(); c.lineJoin = 'round'; c.lineCap = 'round'; c.strokeStyle = '#c9a24a'; c.lineWidth = 8;
   c.fillStyle = '#fff3c4';
   c.beginPath(); c.moveTo(158, y + 34); c.quadraticCurveTo(180, y - 52, 300, y - 56); c.quadraticCurveTo(420, y - 52, 442, y + 34); c.quadraticCurveTo(300, y - 6, 158, y + 34); c.closePath(); c.fill(); c.stroke();

@@ -5,11 +5,16 @@ export const INK = '#23413f', CORAL = '#ff5a4a', MUD = '#8a5a34';
 export const rr = (c, x, y, w, h, r) => { c.beginPath(); c.roundRect(x, y, w, h, r); };
 const rnd = (i) => { const s = Math.sin(i * 127.1 + 311.7) * 43758.5453; return s - Math.floor(s); };
 
-function cover(c, img, W, H) { const k = Math.max(W / img.width, H / img.height); c.drawImage(img, (W - img.width * k) / 2, (H - img.height * k) / 2, img.width * k, img.height * k); }
+// 배경 그림을 벽과 바닥으로 나눠, 그림의 바닥선(line, 0~1)이 게임 바닥선에 오게 깖
+function backdrop(c, img, W, H, floorY, line) {
+  const cut = img.height * line, k = Math.max(W / img.width, floorY / cut), w = img.width * k, x = (W - w) / 2;
+  c.drawImage(img, 0, 0, img.width, cut, x, floorY - cut * k, w, cut * k);
+  if (floorY < H) c.drawImage(img, 0, cut, img.width, img.height - cut, x, floorY - 1, w, Math.max(H - floorY + 1, (img.height - cut) * k * 0.8));
+}
 
 // 목욕탕 안: 타일 벽 + 젖은 바닥
 export function drawRoom(c, W, H, floorY) {
-  const img = art('bath'); if (img) { cover(c, img, W, H); return; }
+  const img = art('bath'); if (img) { backdrop(c, img, W, H, floorY, 0.743); return; }
   const s = Math.max(34, Math.min(W, H) / 9);
   c.fillStyle = '#f4fbf6'; c.fillRect(0, 0, W, H);
   const tints = ['#bfe9dc', '#b3e2d5', '#c9eee3', '#bbe6d9'];
@@ -34,7 +39,7 @@ export function drawRoom(c, W, H, floorY) {
 
 // 손님 고르는 탈의실: 따뜻한 크림색 벽 + 나무 사물함
 export function drawLobby(c, W, H, floorY) {
-  const img = art('lobby'); if (img) { cover(c, img, W, H); return; }
+  const img = art('lobby'); if (img) { backdrop(c, img, W, H, floorY, 0.756); return; }
   c.fillStyle = '#ffeab8'; c.fillRect(0, 0, W, H);
   const s = Math.min(W, H) / 5.2, cols = Math.ceil(W / s) + 1, x0 = (W - cols * s) / 2;
   const top = floorY - s * 2.5;
