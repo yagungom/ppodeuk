@@ -24,6 +24,8 @@ export const byId = (id) => ANIMALS.find((a) => a.id === id);
 
 // 알파벳을 우리말로 읽는 법 (한국어 목소리가 또박또박 읽게)
 export const LETTER_KO = { B: '비', C: '씨', D: '디', E: '이', F: '에프', G: '지', H: '에이치', K: '케이', L: '엘', M: '엠', O: '오', P: '피', R: '알', S: '에스', T: '티', Z: '지' };
+// 받침에 맞는 '로/으로' (엠 → 엠으로, 엘 → 엘로)
+export const letterRo = (L) => { const w = LETTER_KO[L], t = (w.charCodeAt(w.length - 1) - 0xac00) % 28; return w + (t && t !== 8 ? '으로' : '로'); };
 
 // 게임이 읽는 모든 말 (tools/voice-lines.mjs 도 이 표를 그대로 씀)
 export const LINES = {
@@ -33,7 +35,7 @@ export const LINES = {
   pourTouch: '바가지로 물을 부어요!',
   shake: '푸르르르!',
   clean: ['와, 깨끗해졌다!', '반짝반짝해요!', '아이, 시원해!'],
-  who: (L) => `${LETTER_KO[L]}! ${LETTER_KO[L]}로 시작하는 동물은 누구일까?`,
+  who: (L) => `${LETTER_KO[L]}! ${letterRo(L)} 시작하는 동물은 누구일까?`,
   yes: '맞았어요!',
   all: '모두 깨끗해졌어요! 참 잘했어요!',
   book: '단골손님 수첩이에요!',

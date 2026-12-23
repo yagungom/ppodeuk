@@ -1,6 +1,6 @@
 // 뽀득뽀득! 동물 목욕탕 — 화면 흐름: 시작 → (카메라 준비) → 손님 씻기기 → 다 같이 탕에 → 단골손님 수첩
 import { $, $$, store, el } from './util.js';
-import { ANIMALS, LINES, byId } from './animals.js';
+import { letterRo, ANIMALS, LINES, byId } from './animals.js';
 import { Bath } from './bath.js';
 import { bodyCanvas, Dirt } from './dirt.js';
 import { BOX, drawFace } from './draw-animal.js';
@@ -143,7 +143,7 @@ function next() {
   if (!a) { finish(); return; }
   if ((settings.mode !== 'baby' && (app.i === 3 || app.i === 5)) || q.get('quiz') === '1') {
     const others = shuffle(ANIMALS.filter((x) => x.letter !== a.letter)).filter((x, i, l) => l.findIndex((y) => y.letter === x.letter) === i).slice(0, 2);
-    bath.choose(a, shuffle([a, ...others])); hint(`${a.letter}로 시작하는 동물은 누구일까?`, 7000);
+    bath.choose(a, shuffle([a, ...others])); hint(`${a.letter}${letterRo(a.letter).endsWith('으로') ? '으로' : '로'} 시작하는 동물은 누구일까?`, 7000);
     say(en(`${a.letter}!`), 150, LINES.who(a.letter));
   } else { bath.enter(a); sound.waddle(); }
 }

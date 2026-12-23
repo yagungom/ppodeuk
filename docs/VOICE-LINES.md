@@ -1,6 +1,6 @@
 # 뽀득뽀득! 동물 목욕탕 — 녹음 목소리 대사표
 
-문장 80개 · 글자 652자. `node tools/voice-lines.mjs` 로 만든 표예요 (손으로 고치지 마세요).
+문장 80개 · 글자 653자. `node tools/voice-lines.mjs` 로 만든 표예요 (손으로 고치지 마세요).
 목소리 파일은 `assets/voice/<파일 이름>.mp3` 로 넣고, 다 넣은 뒤 `assets/voice/index.json` 에 파일 이름 목록을 적어요.
 만드는 방법: 포털 저장소(yagungom/appagames) `docs/VOICE.md`
 
@@ -49,7 +49,7 @@
 | en-438caef4 | en | cheer | 알파벳 | M! |
 | en-eca0dda2 | en | cheer | 영어 이름 | Monkey! |
 | ko-795f5ae9 | ko | cheer | 우리말 이름 | 원숭이! |
-| ko-38bd2cff | ko | gentle | 고르기 | 엠! 엠로 시작하는 동물은 누구일까? |
+| ko-0682e137 | ko | gentle | 고르기 | 엠! 엠으로 시작하는 동물은 누구일까? |
 | en-b7875562 | en | cheer | 알파벳 | O! |
 | en-0482563f | en | cheer | 영어 이름 | Owl! |
 | ko-4a7360e5 | ko | cheer | 우리말 이름 | 부엉이! |
