@@ -7,7 +7,7 @@ import { BOX, drawFace } from './draw-animal.js';
 import { CameraVision, FakeVision } from './vision.js';
 import { GameSound } from './sound.js';
 import { speech } from './speech.js';
-import { loadArt } from './art.js';
+import { art, loadArt } from './art.js';
 import * as fs from './fullscreen.js';
 
 const SET_KEY = 'ppodeuk.settings', BOOK_KEY = 'ppodeuk.book';
@@ -219,7 +219,11 @@ function handLoop() {
   const on = cam() && settings.mirror && app.screen === 'play' && app.vision?.running;
   mirror.classList.toggle('on', !!on);
   if (on) {
-    const w = mirror.width, h = mirror.height; app.vision.drawVideo(mctx, 0, 0, w, h);
+    const w = mirror.width, h = mirror.height;
+    // 방은 안 보이게 목욕탕 그림 앞에 사람만 오려 세움
+    const bg = art('bath'); mctx.fillStyle = '#a5e6b8'; mctx.fillRect(0, 0, w, h);
+    if (bg) { const k = Math.max(w / bg.width, h / bg.height); mctx.drawImage(bg, (w - bg.width * k) / 2, (h - bg.height * k) / 2, bg.width * k, bg.height * k); }
+    app.vision.cutout?.draw(mctx, 0, 0, w, h);
     for (const a of app.vision.persons) for (const i of [15, 16]) {
       if (a[i * 3 + 2] < 0.3) continue;
       mctx.fillStyle = '#2fa05a'; mctx.strokeStyle = '#fff'; mctx.lineWidth = 4;
