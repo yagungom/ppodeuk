@@ -69,7 +69,7 @@ const bath = new Bath($('#game'), $('#hands'), {
 });
 
 // ── 화면 ──
-const SCREENS = ['title', 'loading', 'camerr', 'play', 'done', 'book'];
+const SCREENS = ['title', 'setup', 'loading', 'camerr', 'play', 'done', 'book'];
 function show(name) {
   for (const s of SCREENS) $(`#scr-${s}`).classList.toggle('on', s === name);
   document.body.dataset.screen = name; app.screen = name; hint('');
@@ -87,8 +87,12 @@ function setMode(m) {
   $$('.mode-btn').forEach((b) => { const on = b.dataset.mode === m; b.classList.toggle('on', on); b.setAttribute('aria-checked', on); });
 }
 $$('.mode-btn').forEach((b) => b.addEventListener('click', () => { unlock(); sound.click(); setMode(b.dataset.mode); }));
-$('#btn-touch').addEventListener('click', () => { unlock(); stopCamera(); app.input = 'touch'; startGame(); });
-$('#btn-cam').addEventListener('click', () => { unlock(); startCamera(); });
+let want = 'touch';   // 고르기 창을 연 단추 (카메라로 / 폰으로)
+function openSetup(input) { unlock(); sound.click(); want = input; $('#scr-setup .privacy').hidden = input !== 'camera'; show('setup'); }
+$('#btn-touch').addEventListener('click', () => openSetup('touch'));
+$('#btn-cam').addEventListener('click', () => openSetup('camera'));
+$('#btn-setup-back').addEventListener('click', () => { sound.click(); show('title'); });
+$('#btn-go').addEventListener('click', () => { unlock(); if (want === 'camera') { startCamera(); return; } stopCamera(); app.input = 'touch'; startGame(); });
 $('#btn-camerr-touch').addEventListener('click', () => { unlock(); app.input = 'touch'; startGame(); });
 $('#btn-camerr-back').addEventListener('click', goTitle);
 $('#btn-load-cancel').addEventListener('click', goTitle);
@@ -232,7 +236,8 @@ requestAnimationFrame(handLoop);
 document.addEventListener('visibilitychange', () => { if (document.hidden) { sound.stopBgm(); speech.stop(); } else if (app.screen === 'play' && settings.bgm) sound.startBgm(5, 100); });
 
 // ── 처음 ──
-bath.titleRect = () => $('#logo-space').getBoundingClientRect();
+let logoRect = null;   // 고르기 창이 뜨면 첫 화면이 숨어서 크기가 0이 됨 → 마지막 자리를 그대로 씀
+bath.titleRect = () => { const r = $('#logo-space').getBoundingClientRect(); if (r.width) logoRect = r; return logoRect || r; };
 setMode(settings.mode);
 const letters = `뽀득!동물 목욕탕${ANIMALS.map((a) => a.ko + a.en + a.letter).join('')}간질히쓱푸르~`;
 Promise.allSettled([document.fonts.load('900 60px Pretendard', letters), document.fonts.load('700 20px Pretendard', '가'), loadArt()]).then(() => { bath.logo = null; bath.bgKey = ''; });
