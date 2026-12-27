@@ -236,7 +236,7 @@ export class Bath {
   _frame(now) {
     requestAnimationFrame((t) => this._frame(t));   // 먼저 다음 장면을 잡아 둠 (한 장면에서 오류가 나도 놀이가 멈추지 않게)
     const dt = Math.min(0.05, (now - this.last) / 1000); this.last = now; this.t += dt; this.st += dt;
-    this._updateHands(dt); this._step(dt); this._draw(dt); this._drawHands();
+    this._updateHands(dt); this._step(dt); this.guide?.update(dt); this._draw(dt); this._drawHands();
   }
   _step(dt) {
     this.lean *= Math.pow(0.02, dt);
@@ -343,6 +343,7 @@ export class Bath {
 
   // 어떻게 하는지 모를 때 보여 주는 손 그림
   _guide(c) {
+    if (this.guide) return; // 따라 하기 그림이 대신 보여 줌
     const { t, k } = this, show = (this.state === 'scrub' && (this.round || 0) < 2 && this.dirt.progress < 0.1 && t - this.lastRub > 0.8) || (this.state === 'scrub' && t - this.lastRub > 4);
     if (show) { const p = this.toScreen(300 + Math.sin(t * 6) * 120, 440); c.globalAlpha = 0.85; S.drawTowelMitt(c, p.x, p.y, 52 * k, { rot: Math.sin(t * 6) * 0.2 }); c.globalAlpha = 1; }
     if (this.state === 'rinse' && this.bucket.mode === 'rest' && this.st > 1.6) {
