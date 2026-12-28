@@ -9,6 +9,8 @@ import { GameSound } from './sound.js';
 import { speech } from './speech.js';
 import { loadArt } from './art.js';
 import * as fs from './fullscreen.js';
+import { wantsPractice, askPractice } from './coach.js';
+import { startLearn, KEY as LEARN } from './learn.js';
 
 const SET_KEY = 'ppodeuk.settings', BOOK_KEY = 'ppodeuk.book';
 const settings = Object.assign({ sfx: true, bgm: true, voice: true, mirror: true, reach: '1', cam: '', mode: 'normal' }, store.get(SET_KEY, {}));
@@ -79,6 +81,7 @@ const unlock = () => { sound.unlock(); speech.unlock(); };
 const shuffle = (a) => { a = [...a]; for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
 
 function goTitle() {
+  endGuide();
   app.run++; app.talk++; speech.stop(); sound.stopBgm(); stopCamera();
   show('title'); bath.title(shuffle(ANIMALS).slice(0, bath.land ? 5 : 3)); updateCount();
 }
@@ -134,10 +137,13 @@ function makeQueue() {
   }
   return out;
 }
+function endGuide() { bath.guide?.close(); bath.guide = null; }
 function startGame() {
   app.run++; app.i = 0; app.queue = makeQueue();
   bath.newGame({ baby: settings.mode === 'baby', input: app.input }); bath.reachMul = Number(settings.reach) || 1;
   show('play'); dots(); bath.setState('idle');
+  // 처음이면 첫 손님을 씻기는 동안 어린이·손가락 그림이 같이 해 보여 줌 (카메라와 손가락은 따로)
+  endGuide(); if (wantsPractice(LEARN, app.input)) bath.guide = startLearn(bath, { host: document.body, input: app.input, onDone: () => { bath.guide = null; } });
   if (settings.bgm) sound.startBgm(5, 100);
   say(LINES.start);
   const id = app.run; setTimeout(() => { if (id === app.run) next(); }, 1500);
@@ -196,6 +202,7 @@ for (const [id, key] of [['#set-reach', 'reach'], ['#set-cam', 'cam']]) {
 }
 sound.sfxOn = settings.sfx; sound.bgmOn = settings.bgm; speech.on = settings.voice;
 $('#btn-settings').addEventListener('click', () => { unlock(); $('#voice-credit').textContent = speech.credit || ''; overlay('settings', true); });
+$('#btn-practice').addEventListener('click', () => { sound.click(); askPractice(); overlay('settings', false); goTitle(); hint('카메라나 손가락을 고르면 같이 해 봐요', 4500); });
 $('#btn-settings-close').addEventListener('click', () => overlay('settings', false));
 const fsBtn = $('#btn-fs');
 if (!fs.supported() || fs.isStandalone()) fsBtn.hidden = true;
