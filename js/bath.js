@@ -4,6 +4,7 @@ import { BOX, BELLY, drawFace, drawTowel, eyesOf } from './draw-animal.js';
 import { Dirt, bodyCanvas } from './dirt.js';
 import * as S from './scenery.js';
 import { handsFrom } from './vision.js';
+import { Juice } from './juice.js';
 
 const TAU = Math.PI * 2, FEET = 645;
 const clamp = (v, a, b) => (v < a ? a : v > b ? b : v), lerp = (a, b, k) => a + (b - a) * k;
@@ -26,6 +27,7 @@ export class Bath {
     this.parts = []; this.pops = []; this.bubbles = []; this.lens = []; this.tub = []; this.party = []; this.trio = [];
     this.baby = false; this.input = 'touch'; this.raise = new Map(); this.bg = null; this.bgKey = '';
     this.bucket = { mode: 'rest', x: 0, y: 0, fill: 1, tilt: 0, t: 0 };
+    this.juice = new Juice({ ink: S.INK }); // 깨끗해지는 순간 손맛 (js/juice.js)
     this.logo = null; this.titleRect = null;
     this.resize(); addEventListener('resize', () => this.resize());
     this._bind(); requestAnimationFrame((t) => this._frame(t));
@@ -123,7 +125,7 @@ export class Bath {
   _tap(x, y) {
     const q = this._hot(x, y); if (!q) return false;
     if (this.state === 'party') { q.hop = this.t; this.cb.onName?.(q.a); return true; }
-    if (q.a === this.target) { if (this.picked) return true; this.picked = q; q.shake = -9; this._sparkle(q.x, q.y - 380 * q.k, 26); this.cb.onPick?.(true, q.a); const tx = q.x; setTimeout(() => { this.picked = null; this.enter(q.a, tx); }, 1500); }
+    if (q.a === this.target) { if (this.picked) return true; this.picked = q; q.shake = -9; this._sparkle(q.x, q.y - 380 * q.k, 26); this.juice.hit(q.x, q.y - 380 * q.k, { c: '#ffd23f', p: 0.8, word: '딩동!', dy: 0 }); this.juice.cheer(40); this.cb.onPick?.(true, q.a); const tx = q.x; setTimeout(() => { this.picked = null; this.enter(q.a, tx); }, 1500); }
     else if (!this.picked && this.t - q.shake > 1) { q.shake = this.t; q.named = true; this.wrong++; this.cb.onPick?.(false, q.a); }
     return true;
   }
@@ -148,7 +150,7 @@ export class Bath {
   }
   _checkClean() {
     const d = this.dirt;
-    if (!d.revealed && d.bellyProgress > (this.baby ? 0.5 : 0.8)) { d.clearBelly(); this.letterT = this.t; const p = this.toScreen(BELLY.x, BELLY.y); this._sparkle(p.x, p.y, 22); this.cb.onLetter?.(this.cur); }
+    if (!d.revealed && d.bellyProgress > (this.baby ? 0.5 : 0.8)) { d.clearBelly(); this.letterT = this.t; const p = this.toScreen(BELLY.x, BELLY.y); this._sparkle(p.x, p.y, 22); this.juice.hit(p.x, p.y, { c: S.CORAL, p: 0.7, r: 150 * this.k, pow: false }); this.juice.wave(p.x, p.y, { r: 150 * this.k, n: 3 }); this.cb.onLetter?.(this.cur); }
     if (d.revealed && this.t - this.letterT > 0.6 && d.progress >= this.R.clean && this.state === 'scrub') {
       const tops = d.cells.filter((q) => q.v > 0); for (const q of tops) if (Math.random() < 0.6) { const p = this.toScreen(q.x, q.y); this._drop(p.x, p.y, '#94623a', 1.2); }
       this.mudFade = 0.999; this.setState('rinse'); this.cb.onClean?.(this.cur);
@@ -172,7 +174,7 @@ export class Bath {
         const p = this.toScreen(300, ly);
         for (let i = 0; i < 3; i++) this._drop(b.x + (Math.random() - 0.5) * 420 * this.k, Math.min(p.y, this.feet - Math.random() * 60), pick(['#8fdcf5', '#5fc3e6', '#ffffff']), 1);
       }
-      if (front > 0.5 && !b.hit) { b.hit = true; this.wobble = this.t; this.wet = this.t + 5; }
+      if (front > 0.5 && !b.hit) { b.hit = true; this.wobble = this.t; this.wet = this.t + 5; const q = this.toScreen(300, 130); this.juice.hit(q.x, q.y, { c: '#5fc3e6', p: 0.65, word: '촤아!', dir: -Math.PI / 2, pow: false, r: 130 * this.k, dy: -this.juice.u * 4 }); }
       if (b.t > 1.0 && !b.done) { b.done = true; if (this.state === 'rinse') { this.pours++; if (this.pours >= this.R.pours) { setTimeout(() => { if (this.state === 'rinse') this._shake(); }, 380); } else this.cb.onMore?.(); } }
       if (b.t > 1.2) { b.mode = 'rest'; b.last = false; b.t = 0; }
     }
@@ -236,7 +238,7 @@ export class Bath {
   _frame(now) {
     requestAnimationFrame((t) => this._frame(t));   // 먼저 다음 장면을 잡아 둠 (한 장면에서 오류가 나도 놀이가 멈추지 않게)
     const dt = Math.min(0.05, (now - this.last) / 1000); this.last = now; this.t += dt; this.st += dt;
-    this._updateHands(dt); this._step(dt); this.guide?.update(dt); this._draw(dt); this._drawHands();
+    this._updateHands(dt); this._step(dt); this.guide?.update(dt); this.juice.update(dt); this._draw(dt); this._drawHands();
   }
   _step(dt) {
     this.lean *= Math.pow(0.02, dt);
@@ -250,7 +252,7 @@ export class Bath {
     if (s === 'shake') {
       if (this.st < 1.25) for (let i = 0; i < 4; i++) { const p = this.toScreen(80 + Math.random() * 440, 40 + Math.random() * 540), out = Math.sign(p.x - this.ax) || 1; this.parts.push({ x: p.x, y: p.y, vx: out * (200 + Math.random() * 800) * this.k * 1.4, vy: -300 * this.k - Math.random() * 500 * this.k, r: (5 + Math.random() * 10) * this.k, c: pick(['#7fd6f2', '#bdeaf8', '#ffffff']), t: 0, life: 0.9, g: 1100 }); }
       if (this.st < 1.1 && Math.random() < 0.28 && this.lens.length < 14) this.lens.push({ x: Math.random() * this.W, y: Math.random() * this.H * 0.8, r: (14 + Math.random() * 26) * Math.max(0.6, this.k), t: 0, life: 1.6 + Math.random() });
-      if (this.st > 1.55) { this.setState('show'); const p = this.toScreen(300, 260); this._sparkle(p.x, p.y, 34); this.cb.onShow?.(this.cur); }
+      if (this.st > 1.55) { this.setState('show'); const p = this.toScreen(300, 260); this._sparkle(p.x, p.y, 34); this.juice.wave(p.x, p.y, { r: 240 * this.k, n: 4, grow: 1.6 }); this.juice.kick(0.6, Math.PI / 2); this.juice.cheer(80); this.cb.onShow?.(this.cur); }
     }
     if (s === 'leave' && this.st > 0.95) { const i = this.tub.length; this.tub.push({ a: this.cur, x: this.slots[i % this.slots.length], t0: this.t }); for (let j = 0; j < 26; j++) this._drop(this.slots[i % this.slots.length], this.rim, pick(['#8fdcf5', '#ffffff', '#5fc3e6']), 1.5); this.cur = null; this.setState('idle'); this.cb.onSplash?.(); }
   }
@@ -281,10 +283,11 @@ export class Bath {
 
   _draw(dt) {
     const c = this.ctx, { W, H } = this, s = this.state; c.setTransform(this.dpr, 0, 0, this.dpr, 0, 0);
+    this.juice.fit(W, H); this.juice.push(c);
     const lobby = s === 'choose' || (s === 'enter' && this.fromX != null && this.st < 0.02), party = s === 'party' || s === 'title';
     this._background(lobby ? 'lobby' : party ? 'party' : 'room'); c.drawImage(this.bg, 0, 0, W, H);
     if (party) this._drawParty(c); else if (lobby) this._drawChoose(c); else this._drawBath(c, dt);
-    this._drawParts(c, dt); this._drawPops(c, dt);
+    this._drawParts(c, dt); this.juice.draw(c); this._drawPops(c, dt);
   }
 
   _drawBath(c, dt) {
